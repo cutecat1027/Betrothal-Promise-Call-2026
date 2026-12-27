@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e13">
+<title>Sylus · Video Call</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+<main class="call" id="app" data-state="incoming" aria-label="Cuộc gọi video">
+  <div class="video-frame">
+    <video id="video" playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+    <div class="cover" id="cover">
+      <div class="portrait" id="portrait"><span id="initial">S</span></div>
+      <span class="cover-note" id="coverNote">PRIVATE VIDEO CALL</span>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+  </div>
+  <header class="call-header">
+    <div class="live"><span></span><span id="status">Cuộc gọi đến</span></div>
+    <h1 id="name">Sylus</h1>
+    <div class="time" id="timer" hidden>00:00</div>
+  </header>
+  <div class="tools" id="tools" hidden>
+    <button class="round minor" id="mute" type="button" aria-label="Tắt tiếng" title="Tắt tiếng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path id="soundWave" d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg></button>
+  </div>
+  <div class="bottom">
+    <p id="subtitle" class="subtitle" aria-live="polite" hidden></p>
+    <div id="choices" class="choices" hidden><p id="prompt">Em sẽ trả lời thế nào?</p><div id="options"></div></div>
+    <div class="notice" id="notice" hidden><p id="noticeText"></p><button id="retry" class="pill" type="button">Tiếp tục phát</button></div>
+    <div class="actions" id="incoming">
+      <div class="action"><button class="round decline" id="decline" type="button" aria-label="Từ chối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c4-5 14-5 18 0l-2 4-4-1v-3a9 9 0 0 0-6 0v3l-4 1Z"/></svg></button><span>Từ chối</span></div>
+      <div class="action"><button class="round accept" id="accept" type="button" aria-label="Nhận cuộc gọi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3Z"/></svg></button><span>Nhận cuộc gọi</span></div>
+    </div>
+    <div class="actions" id="active" hidden><div class="action"><button class="round decline small" id="hangup" type="button" aria-label="Kết thúc cuộc gọi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c4-5 14-5 18 0l-2 4-4-1v-3a9 9 0 0 0-6 0v3l-4 1Z"/></svg></button><span>Kết thúc</span></div></div>
+    <div class="end-actions" id="ended" hidden><p id="endText">Cuộc gọi đã kết thúc.</p><button class="pill" id="replay" type="button">Gọi lại</button></div>
+  </div>
+</main>
+</body>
+</html>

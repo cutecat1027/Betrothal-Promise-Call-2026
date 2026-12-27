@@ -1,0 +1,629 @@
+/* ========================================
+   1. MÀU SẮC VÀ BIẾN TOÀN CỤC
+======================================== */
+
+:root {
+    color-scheme: dark;
+
+    --accent: #c76574;
+    --accept: #4e9177;
+    --decline: #a33247;
+    --background: #100e13;
+    --video-fit: cover;
+    --ink: #f6f0f0;
+    --muted: #d2c0c6;
+}
+
+
+/* ========================================
+   2. CÀI ĐẶT TRANG WEB
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    background: var(--background);
+    color: var(--ink);
+}
+
+body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   3. KHUNG CUỘC GỌI
+======================================== */
+
+.call {
+    isolation: isolate;
+    position: relative;
+
+    width: min(100%, 500px);
+    height: min(100dvh, 888px);
+    min-height: 420px;
+    max-height: 100dvh;
+
+    overflow: hidden;
+    background: #191319;
+    border: 1px solid #ffffff18;
+    box-shadow: 0 24px 100px #0009;
+}
+
+
+/* ========================================
+   4. KHUNG HIỂN THỊ VIDEO
+======================================== */
+
+.video-frame,
+.cover,
+.shade,
+video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+video {
+    object-fit: var(--video-fit);
+    background: #110d13;
+    visibility: hidden;
+}
+
+.call[data-state="opening"] video,
+.call[data-state="choices"] video,
+.call[data-state="reply"] video,
+.call[data-state="ending"] video {
+    visibility: visible;
+}
+
+
+/* ========================================
+   5. MÀN HÌNH CUỘC GỌI ĐẾN
+======================================== */
+
+.cover {
+    background: radial-gradient(
+        ellipse at 50% 34%,
+        #773541 0%,
+        #3a222e 30%,
+        #17131d 69%,
+        #100e13 100%
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+.cover.has-photo .portrait,
+.cover.has-photo .cover-note {
+    display: none;
+}
+
+
+/* Ảnh đại diện mặc định */
+
+.portrait {
+    width: 126px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid #f2c3ca60;
+
+    box-shadow:
+        0 0 0 12px #e2a5af0a,
+        0 0 0 28px #e2a5af08,
+        0 10px 80px #e6a5b02e;
+
+    background: linear-gradient(
+        135deg,
+        #76414d,
+        #231b27
+    );
+
+    font: italic 56px Georgia, serif;
+    color: #fff0ef;
+}
+
+.cover-note {
+    font-size: 9px;
+    letter-spacing: .27em;
+    color: #f2dbdc9e;
+}
+
+
+/* ========================================
+   6. LỚP PHỦ TỐI TRÊN VIDEO
+======================================== */
+
+.shade {
+    z-index: 2;
+    pointer-events: none;
+
+    background: linear-gradient(
+        180deg,
+        #0b080eae 0%,
+        #0b080e33 23%,
+        transparent 39%,
+        transparent 54%,
+        #0b080e25 69%,
+        #0b080edb 94%,
+        #0b080ef0 100%
+    );
+}
+
+
+/* ========================================
+   7. TÊN NHÂN VẬT VÀ TRẠNG THÁI CUỘC GỌI
+======================================== */
+
+.call-header {
+    position: absolute;
+    z-index: 3;
+
+    top: max(
+        34px,
+        calc(env(safe-area-inset-top) + 16px)
+    );
+
+    inset-inline: 28px;
+    text-align: center;
+    pointer-events: none;
+    text-shadow: 0 2px 16px #000a;
+}
+
+
+/* Tên Sylus */
+
+.call-header h1 {
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 400;
+    font-family: Noto Serif, "Noto Serif", serif;
+    letter-spacing: .01em;
+    margin: 13px 0 6px;
+}
+
+
+/* Trạng thái cuộc gọi */
+
+.live {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 7px;
+    font-size: 12px;
+    color: #f8e5e7c9;
+}
+
+
+/* Chấm sáng bên cạnh trạng thái */
+
+.live > span:first-child {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+}
+
+
+/* Đồng hồ cuộc gọi */
+
+.time {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .11em;
+    color: #eadde1ba;
+}
+
+
+/* Thanh công cụ trên cùng */
+
+.tools {
+    z-index: 4;
+    position: absolute;
+
+    top: max(
+        27px,
+        calc(env(safe-area-inset-top) + 10px)
+    );
+
+    right: 18px;
+}
+
+
+/* ========================================
+   8. KHU VỰC ĐIỀU KHIỂN PHÍA DƯỚI
+======================================== */
+
+.bottom {
+    position: absolute;
+    z-index: 4;
+
+    bottom: max(
+        22px,
+        calc(env(safe-area-inset-bottom) + 12px)
+    );
+
+    inset-inline: 24px;
+
+    display: flex;
+    gap: 13px;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 44px;
+    align-items: center;
+}
+
+.action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 9px;
+    color: #e5d9de;
+    font-size: 11px;
+}
+
+
+/* ========================================
+   9. CÁC NÚT ĐIỀU KHIỂN
+======================================== */
+
+.round {
+    display: grid;
+    place-items: center;
+
+    width: 66px;
+    aspect-ratio: 1;
+
+    border: 1px solid #ffffff35;
+    border-radius: 50%;
+
+    transition: transform .18s, filter .18s;
+    box-shadow: 0 4px 20px #0004;
+}
+
+
+/* Hiệu ứng khi nhấn nút */
+
+.round:active,
+.pill:active,
+.choice:active {
+    transform: scale(.96);
+}
+
+
+/* Hiệu ứng khi rê chuột */
+
+.round:hover,
+.pill:hover,
+.choice:hover {
+    filter: brightness(1.15);
+}
+
+
+/* Kích thước biểu tượng */
+
+.round svg {
+    width: 29px;
+    height: 29px;
+}
+
+
+/* Nút nhận cuộc gọi */
+
+.accept {
+    background: var(--accept);
+}
+
+
+/* Nút từ chối và cúp máy */
+
+.decline {
+    background: var(--decline);
+}
+
+
+/* Nút cúp máy kích thước nhỏ */
+
+.small {
+    width: 46px;
+}
+
+.small svg {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* Nút bật/tắt âm thanh */
+
+.minor {
+    width: 40px;
+    background: #1c171c9c;
+    backdrop-filter: blur(12px);
+}
+
+.minor svg {
+    width: 21px;
+    height: 21px;
+}
+
+
+/* ========================================
+   10. KHU VỰC LỰA CHỌN CÂU TRẢ LỜI
+======================================== */
+
+.choices {
+    animation: appear .28s ease;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+/* Dòng chữ hướng dẫn phía trên lựa chọn */
+
+.choices p {
+    margin: 0;
+    text-align: center;
+    font-size: 12px;
+    color: #f4dce2;
+    text-shadow: 0 2px 8px #000;
+}
+
+
+/* Khoảng cách giữa các lựa chọn */
+
+.choices > div {
+    display: grid;
+    gap: 8px;
+}
+
+
+/* Giao diện từng lựa chọn */
+
+.choice {
+    border: 1px solid #ffffff38;
+
+    padding: 14px 16px;
+    text-align: left;
+
+    width: 100%;
+    min-height: 49px;
+    border-radius: 12px;
+
+    background: #211922d9;
+    backdrop-filter: blur(12px);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    font-size: 14px;
+    line-height: 1.4;
+
+    transition: .15s;
+}
+
+
+/* Biểu tượng mũi tên cuối lựa chọn */
+
+.choice::after {
+    content: "›";
+    font-size: 21px;
+    color: var(--accent);
+}
+
+
+/* Hiệu ứng rê chuột vào lựa chọn */
+
+.choice:hover {
+    border-color: var(--accent);
+}
+
+
+/* ========================================
+   11. PHỤ ĐỀ VIDEO
+======================================== */
+
+.subtitle {
+    margin: 0 auto;
+    max-width: 100%;
+
+    padding: 8px 12px;
+    border-radius: 8px;
+
+    text-align: center;
+    background: #100c12a8;
+    color: #fff;
+
+    font-size: 15px;
+    line-height: 1.5;
+    white-space: pre-line;
+
+    text-shadow: 0 1px 5px #000;
+}
+
+
+/* ========================================
+   12. MÀN HÌNH KẾT THÚC VÀ THÔNG BÁO
+======================================== */
+
+.end-actions,
+.notice {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+
+    padding: 12px;
+    text-align: center;
+
+    animation: appear .25s ease;
+}
+
+.end-actions p,
+.notice p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* Khung thông báo lỗi */
+
+.notice {
+    background: #160d14e8;
+    border: 1px solid #ffffff2d;
+    border-radius: 12px;
+}
+
+
+/* Nút gọi lại và thử lại */
+
+.pill {
+    border: 1px solid #ffffff35;
+    background: #6d3946;
+    border-radius: 100px;
+
+    padding: 12px 28px;
+    font-size: 14px;
+    min-height: 44px;
+
+    transition: .18s;
+}
+
+
+/* ========================================
+   13. HIỆU ỨNG XUẤT HIỆN
+======================================== */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ========================================
+   14. RESPONSIVE — MÀN HÌNH LỚN
+======================================== */
+
+@media (min-width: 540px) and (min-height: 650px) {
+
+    .call {
+        height: min(calc(100dvh - 36px), 840px);
+        border-radius: 27px;
+    }
+
+}
+
+
+/* ========================================
+   15. RESPONSIVE — MÀN HÌNH THẤP
+======================================== */
+
+@media (max-height: 550px) {
+
+    .call-header {
+        top: 12px;
+    }
+
+    .call-header h1 {
+        font-size: 26px;
+        margin: 5px 0;
+    }
+
+    .bottom {
+        bottom: 10px;
+        gap: 7px;
+    }
+
+    .choice {
+        padding: 9px 12px;
+        min-height: 40px;
+    }
+
+    .round {
+        width: 48px;
+    }
+
+    .small {
+        width: 34px;
+    }
+
+    .portrait {
+        width: 90px;
+    }
+
+}
+
+
+/* ========================================
+   16. GIẢM HIỆU ỨNG CHUYỂN ĐỘNG
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
