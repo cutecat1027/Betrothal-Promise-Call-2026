@@ -5,10 +5,10 @@ window.CALL_CONFIG = {
   // Ảnh nền cuộc gọi đến/kết thúc. Ví dụ: "images/cover.webp"
   cover: "images/background.png",
   // Nhạc chuông tùy chọn của em (định dạng mp3). Trình duyệt có thể yêu cầu tương tác trước khi phát.
-  ringtone: "audio/ringtone.mp3",
+  ringtone: "audio/ringtone.MP3",
   ringtoneVolume: 0.55,
   // Nhạc nền xuyên suốt cuộc gọi
-bgm: "audio/bgm.mp3",
+bgm: "audio/bgm.MP3",
 bgmVolume: 1.0,
   // "cover" hiển thị đầy khung, có thể cắt cạnh; "contain" hiển thị nguyên khung.
   videoFit: "cover",
